@@ -50,6 +50,11 @@ const Onboarding = () => {
         focusArea,
         email: user.email ?? null,
         photoURL: user.photoURL ?? null,
+        // Gamification defaults
+        xp: 0,
+        level: 0,
+        completedLessons: {},
+        completedQuizzes: {},
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       }, { merge: true });
@@ -60,7 +65,7 @@ const Onboarding = () => {
         await new Promise((r) => setTimeout(r, 200));
       }
       toast({ title: "Profile saved", description: "Welcome to your dashboard." });
-      navigate("/");
+      navigate("/profile", { replace: true });
     } finally {
       setLoading(false);
     }

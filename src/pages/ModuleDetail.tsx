@@ -3,9 +3,11 @@ import { modules } from "@/data/modules";
 import { ArrowLeft, Clock, Zap, CheckCircle2, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { useUserProfile } from "@/hooks/use-user-profile";
 
 const ModuleDetail = () => {
   const { moduleId } = useParams();
+  const { profile } = useUserProfile();
   const module = modules.find(m => m.id === moduleId);
 
   if (!module) {
@@ -19,7 +21,10 @@ const ModuleDetail = () => {
     );
   }
 
-  const completedLessons = Math.floor(module.lessons.length * 0.6);
+  const completedCount = module.lessons.reduce((count, lesson) => {
+    const key = `${module.id}:${lesson.id}`;
+    return count + (profile?.completedLessons?.[key] ? 1 : 0);
+  }, 0);
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -57,9 +62,9 @@ const ModuleDetail = () => {
           <div className="text-center">
             <div className="text-sm text-muted-foreground mb-2">Your Progress</div>
             <div className="text-3xl font-heading font-bold gradient-text mb-2">
-              {Math.round((completedLessons / module.lessons.length) * 100)}%
+              {Math.round((completedCount / module.lessons.length) * 100)}%
             </div>
-            <Progress value={(completedLessons / module.lessons.length) * 100} className="w-32" />
+            <Progress value={(completedCount / module.lessons.length) * 100} className="w-32" />
           </div>
         </div>
       </div>
@@ -70,8 +75,9 @@ const ModuleDetail = () => {
           Course Content ({module.lessons.length} Lessons)
         </h2>
         {module.lessons.map((lesson, index) => {
-          const isCompleted = index < completedLessons;
-          const isLocked = index > completedLessons;
+          const key = `${module.id}:${lesson.id}`;
+          const isCompleted = Boolean(profile?.completedLessons?.[key]);
+          const isLocked = !isCompleted && index > 0 && !Boolean(profile?.completedLessons?.[`${module.id}:${module.lessons[index-1].id}`]);
 
           return (
             <div
@@ -115,13 +121,15 @@ const ModuleDetail = () => {
                     </div>
                   </div>
                 </div>
-                <Button 
-                  size="sm" 
-                  disabled={isLocked}
-                  className={isCompleted ? "bg-success hover:bg-success/80" : ""}
-                >
-                  {isCompleted ? "Review" : isLocked ? "Locked" : "Start"}
-                </Button>
+                <Link to={`/learn/${module.id}/lesson/${lesson.id}`}>
+                  <Button 
+                    size="sm" 
+                    disabled={isLocked}
+                    className={isCompleted ? "bg-success hover:bg-success/80" : ""}
+                  >
+                    {isCompleted ? "Review" : isLocked ? "Locked" : "Start"}
+                  </Button>
+                </Link>
               </div>
             </div>
           );

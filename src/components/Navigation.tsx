@@ -103,7 +103,7 @@ const Navigation = () => {
           </div>
 
           {/* Auth / Profile */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-3">
             {currentUser ? (
               <>
                 <Link to="/profile">
@@ -122,6 +122,7 @@ const Navigation = () => {
                     <span className="hidden xl:inline">{currentUser.displayName ?? "Profile"}</span>
                   </Button>
                 </Link>
+                {/* XP/Level Badge Placeholder: replaced by dynamic profile page */}
                 <Button variant="ghost" size="sm" onClick={handleSignOut} className="gap-2">
                   <LogOut className="w-4 h-4" />
                   <span className="hidden xl:inline">Sign out</span>

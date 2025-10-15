@@ -1,6 +1,7 @@
 import { Progress } from "@/components/ui/progress";
 import { Flame } from "lucide-react";
 import { useUserProfile } from "@/hooks/use-user-profile";
+import { getLevelProgress } from "@/lib/gamification";
 
 const Profile = () => {
   const { profile, loading } = useUserProfile();
@@ -18,6 +19,7 @@ const Profile = () => {
       </div>
     );
   }
+  const levelProgress = getLevelProgress(profile.xp ?? 0);
   return (
     <div className="container max-w-4xl mx-auto px-4 py-12">
       <div className="glass-card p-8 rounded-xl mb-8">
@@ -38,14 +40,14 @@ const Profile = () => {
             </p>
             <div className="flex items-center gap-2 mt-2">
               <Flame className="w-4 h-4 text-primary" />
-              <span className="text-primary font-semibold">Welcome back!</span>
+              <span className="text-primary font-semibold">Level {levelProgress.level} • {profile.xp} XP</span>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="text-center">
-            <div className="text-3xl font-heading font-bold gradient-text">18</div>
+            <div className="text-3xl font-heading font-bold gradient-text">{levelProgress.level}</div>
             <div className="text-sm text-muted-foreground">Level</div>
           </div>
           <div className="text-center">
@@ -61,15 +63,16 @@ const Profile = () => {
 
       <div className="glass-card p-8 rounded-xl">
         <h2 className="text-2xl font-heading font-bold mb-6">Learning Progress</h2>
-        {["Stocks 101", "Crypto Fundamentals", "Options Trading"].map((module, i) => (
-          <div key={module} className="mb-6">
-            <div className="flex justify-between mb-2">
-              <span className="font-semibold">{module}</span>
-              <span className="text-muted-foreground">{[75, 60, 30][i]}%</span>
-            </div>
-            <Progress value={[75, 60, 30][i]} />
+        <div className="mb-4">
+          <div className="flex justify-between mb-2">
+            <span className="font-semibold">Current Level Progress</span>
+            <span className="text-muted-foreground">{levelProgress.progressPercent}%</span>
           </div>
-        ))}
+          <Progress value={levelProgress.progressPercent} />
+          <div className="text-xs text-muted-foreground mt-1">
+            {levelProgress.currentLevelXp} / {levelProgress.nextLevelXp} XP to next level
+          </div>
+        </div>
       </div>
     </div>
   );

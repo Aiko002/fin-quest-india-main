@@ -5,6 +5,17 @@ export interface Lesson {
   xp: number;
   duration: string;
   completed?: boolean;
+  article?: string; // rich text/markdown content
+  quiz?: {
+    questions: Array<{
+      id: string;
+      prompt: string;
+      options: string[];
+      answerIndex: number;
+      explanation?: string;
+    }>;
+    xp: number; // bonus XP for quiz completion
+  };
 }
 
 export interface Module {
@@ -101,13 +112,162 @@ export const modules: Module[] = [
     difficulty: "Beginner",
     icon: "Shield",
     lessons: [
-      { id: "1", title: "Fake Trading Apps", difficulty: "Beginner", xp: 100, duration: "10 min" },
-      { id: "2", title: "Wallet Drain Attacks", difficulty: "Beginner", xp: 120, duration: "12 min" },
-      { id: "3", title: "Pump & Dump Schemes", difficulty: "Intermediate", xp: 150, duration: "14 min" },
-      { id: "4", title: "Telegram Scams", difficulty: "Intermediate", xp: 140, duration: "12 min" },
-      { id: "5", title: "Fake Exchanges", difficulty: "Advanced", xp: 180, duration: "16 min" },
-      { id: "6", title: "Social Engineering", difficulty: "Advanced", xp: 200, duration: "18 min" },
-      { id: "7", title: "Red Flag Checklist", difficulty: "Expert", xp: 250, duration: "20 min" },
+      {
+        id: "1",
+        title: "Fake Trading Apps",
+        difficulty: "Beginner",
+        xp: 100,
+        duration: "10 min",
+        article:
+          "Thousands of Indians have lost money to lookalike trading apps. Always download apps from official stores. Verify the developer, read recent reviews, and never sideload APKs from Telegram or WhatsApp.",
+        quiz: {
+          xp: 50,
+          questions: [
+            {
+              id: "q1",
+              prompt: "What’s the safest place to download a trading app?",
+              options: [
+                "Telegram channel",
+                "Official app store listing by verified developer",
+                "A friend’s APK",
+                "Random website",
+              ],
+              answerIndex: 1,
+              explanation: "App stores include reviews and verification; avoid sideloaded APKs.",
+            },
+          ],
+        },
+      },
+      {
+        id: "2",
+        title: "Wallet Drain Attacks",
+        difficulty: "Beginner",
+        xp: 120,
+        duration: "12 min",
+        article:
+          "Scammers trick you into approving malicious transactions. Always check the domain, contract, and requested permissions before signing. Use a hardware wallet and set spending limits.",
+        quiz: {
+          xp: 60,
+          questions: [
+            {
+              id: "q1",
+              prompt: "Which is a red flag before signing a transaction?",
+              options: [
+                "Known dApp domain",
+                "Unknown token approvals with unlimited spend",
+                "Hardware wallet confirmation",
+                "Reading permissions",
+              ],
+              answerIndex: 1,
+            },
+          ],
+        },
+      },
+      {
+        id: "3",
+        title: "Pump & Dump Schemes",
+        difficulty: "Intermediate",
+        xp: 150,
+        duration: "14 min",
+        article:
+          "Coordinated groups artificially inflate prices, then dump on retail. Avoid thinly traded tokens, analyze liquidity, and beware of overnight ‘guaranteed’ returns.",
+        quiz: {
+          xp: 60,
+          questions: [
+            {
+              id: "q1",
+              prompt: "Which metric helps detect a potential pump & dump?",
+              options: ["Liquidity and volume stability", "Logo color", "Ticker length", "Emoji count"],
+              answerIndex: 0,
+            },
+          ],
+        },
+      },
+      {
+        id: "4",
+        title: "Telegram Scams",
+        difficulty: "Intermediate",
+        xp: 140,
+        duration: "12 min",
+        article:
+          "Impersonators DM you with investment ‘opportunities’. No legit admin will ask for keys or funds. Verify handles, disable link previews, and never share seed phrases.",
+        quiz: {
+          xp: 60,
+          questions: [
+            {
+              id: "q1",
+              prompt: "What will a legit admin NEVER ask for?",
+              options: ["Bug report", "Feedback", "Seed phrase / private key", "Feature request"],
+              answerIndex: 2,
+            },
+          ],
+        },
+      },
+      {
+        id: "5",
+        title: "Fake Exchanges",
+        difficulty: "Advanced",
+        xp: 180,
+        duration: "16 min",
+        article:
+          "Fraudulent exchanges mimic popular brands. Check domain age, company registration, and user withdrawal history. Start with a tiny test withdrawal before trusting liquidity.",
+        quiz: {
+          xp: 80,
+          questions: [
+            {
+              id: "q1",
+              prompt: "How can you test a suspicious exchange?",
+              options: ["Deposit large funds", "Test a tiny withdrawal first", "Trust reviews only", "Ignore domain age"],
+              answerIndex: 1,
+            },
+          ],
+        },
+      },
+      {
+        id: "6",
+        title: "Social Engineering",
+        difficulty: "Advanced",
+        xp: 200,
+        duration: "18 min",
+        article:
+          "Attackers exploit trust and urgency. Use call-back policies, verify identities out-of-band, and enforce least-privilege access on critical accounts.",
+        quiz: {
+          xp: 80,
+          questions: [
+            {
+              id: "q1",
+              prompt: "Which practice reduces social engineering risk?",
+              options: ["Click links in DMs", "Call-back verification policy", "Share OTP", "Disable 2FA"],
+              answerIndex: 1,
+            },
+          ],
+        },
+      },
+      {
+        id: "7",
+        title: "Red Flag Checklist",
+        difficulty: "Expert",
+        xp: 250,
+        duration: "20 min",
+        article:
+          "Before investing, run through a checklist: team transparency, audit status, token distribution, liquidity lock, roadmap realism, and regulatory compliance.",
+        quiz: {
+          xp: 100,
+          questions: [
+            {
+              id: "q1",
+              prompt: "Which is NOT a valid red flag?",
+              options: [
+                "Liquidity locked",
+                "Anonymous team with no track record",
+                "No audits and vague roadmap",
+                "Guaranteed fixed ROI marketing",
+              ],
+              answerIndex: 0,
+            },
+          ],
+        },
+      },
     ],
   },
   {

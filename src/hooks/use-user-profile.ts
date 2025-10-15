@@ -10,6 +10,10 @@ export type UserProfile = {
   focusArea: string;
   email: string | null;
   photoURL: string | null;
+  xp: number;
+  level: number;
+  completedLessons: Record<string, boolean>;
+  completedQuizzes: Record<string, boolean>;
 };
 
 export function useUserProfile() {
@@ -34,14 +38,18 @@ export function useUserProfile() {
     const ref = doc(db, "profiles", user.uid);
     const unsubProfile = onSnapshot(ref, (snap) => {
       if (snap.exists()) {
-        const data = snap.data() as UserProfile;
+        const data = snap.data() as Partial<UserProfile>;
         setProfile({
           uid: user.uid,
-          name: data.name,
-          age: data.age ?? null,
-          focusArea: data.focusArea ?? "stocks",
-          email: data.email ?? user.email ?? null,
-          photoURL: data.photoURL ?? user.photoURL ?? null,
+          name: data.name as string,
+          age: (data.age as number) ?? null,
+          focusArea: (data.focusArea as string) ?? "stocks",
+          email: (data.email as string) ?? user.email ?? null,
+          photoURL: (data.photoURL as string) ?? user.photoURL ?? null,
+          xp: typeof data.xp === "number" ? data.xp : 0,
+          level: typeof data.level === "number" ? data.level : 0,
+          completedLessons: (data.completedLessons as Record<string, boolean>) ?? {},
+          completedQuizzes: (data.completedQuizzes as Record<string, boolean>) ?? {},
         });
       } else {
         setProfile(null);
